@@ -79,6 +79,17 @@ def save_experiment(
     print(f"Experiment {name} saved!")
 
 from src.evaluate import evaluate_model
+from torch.utils.data import DataLoader, TensorDataset
+
+test_dataset = TensorDataset(
+    torch.tensor(X_test).float(),
+    torch.tensor(y_test).float()
+)
+test_loader = DataLoader(
+    test_dataset,
+    batch_size=64,
+    shuffle=False
+)
 
 rmse, preds, y_true = evaluate_model(
     model,
