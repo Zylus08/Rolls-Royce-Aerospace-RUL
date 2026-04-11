@@ -6,7 +6,7 @@ def train_model(
     model,
     X_train,
     y_train,
-    epochs=20,
+    epochs=30,
     batch_size=64
 ):
 
@@ -55,4 +55,4 @@ def train_model(
         )
 
     return model
-
+

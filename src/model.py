@@ -5,9 +5,9 @@ class LSTM(nn.Module):
     def __init__(
         self,
         input_dim,
-        hidden_dim=32,
+        hidden_dim=64,
         num_layers=2,
-        dropout=0.2
+        dropout=0.3
     ):
 
         super().__init__()
@@ -37,7 +37,7 @@ class BiLSTM(nn.Module):
         input_dim,
         hidden_dim=64,
         num_layers=2,
-        dropout=0.2
+        dropout=0.3
     ):
 
         super().__init__()
@@ -89,7 +89,7 @@ class CNN_BiLSTM(nn.Module):
                 kernel_size=3,
                 padding=1
             ),
-
+            nn.Dropout(0.3),
             nn.ReLU()
         )
 
@@ -98,9 +98,8 @@ class CNN_BiLSTM(nn.Module):
             input_size=64,
             hidden_size=64,
             num_layers=2,
-
+            dropout=0.3,
             bidirectional=True,
-
             batch_first=True
         )
 
@@ -124,6 +123,88 @@ class CNN_BiLSTM(nn.Module):
         # (batch, time, channels)
 
         out,_ = self.lstm(x)
+
+        out = self.fc(
+            out[:,-1,:]
+        )
+
+        return out
+
+class GRU(nn.Module):
+
+    def __init__(
+        self,
+        input_dim,
+        hidden_dim=64,
+        num_layers=2,
+        dropout=0.2
+    ):
+
+        super().__init__()
+
+        self.gru = nn.GRU(
+
+            input_size=input_dim,
+
+            hidden_size=hidden_dim,
+
+            num_layers=num_layers,
+
+            dropout=dropout,
+
+            batch_first=True
+        )
+
+        self.fc = nn.Linear(
+            hidden_dim,
+            1
+        )
+
+    def forward(self,x):
+
+        out,_ = self.gru(x)
+
+        out = self.fc(
+            out[:,-1,:]
+        )
+
+        return out
+
+class BiGRU(nn.Module):
+
+    def __init__(
+        self,
+        input_dim,
+        hidden_dim=64,
+        num_layers=2,
+        dropout=0.2
+    ):
+
+        super().__init__()
+
+        self.gru = nn.GRU(
+
+            input_size=input_dim,
+
+            hidden_size=hidden_dim,
+
+            num_layers=num_layers,
+
+            dropout=dropout,
+
+            bidirectional=True,
+
+            batch_first=True
+        )
+
+        self.fc = nn.Linear(
+            hidden_dim*2,
+            1
+        )
+
+    def forward(self,x):
+
+        out,_ = self.gru(x)
 
         out = self.fc(
             out[:,-1,:]

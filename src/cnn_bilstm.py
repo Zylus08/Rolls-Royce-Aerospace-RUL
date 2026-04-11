@@ -24,7 +24,8 @@ class CNN_BiLSTM(nn.Module):
                 padding=1
             ),
 
-            nn.ReLU()
+            nn.ReLU(),
+            nn.Dropout(0.3)
         )
 
         self.lstm = nn.LSTM(
@@ -32,9 +33,8 @@ class CNN_BiLSTM(nn.Module):
             input_size=64,
             hidden_size=64,
             num_layers=2,
-
+            dropout=0.3,
             bidirectional=True,
-
             batch_first=True
         )
 

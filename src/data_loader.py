@@ -1,7 +1,7 @@
 import os
 import pandas as pd
 
-def load_FD001():
+def load_dataset(dataset = "FD001"):
 
     cols = ['engine_id','cycle','setting1','setting2','setting3']
 

@@ -13,21 +13,21 @@ for i in range(1,22):
 script_dir = os.path.dirname(os.path.abspath(__file__))
 
 train_df = pd.read_csv(
-    os.path.join(script_dir, "../Dataset/train_FD001.txt"),
+    os.path.join(script_dir, "../Dataset/train_FD004.txt"),
     sep=r"\s+",
     header=None,
     names=cols
 )
 
 test_df = pd.read_csv(
-    os.path.join(script_dir, "../Dataset/test_FD001.txt"),
+    os.path.join(script_dir, "../Dataset/test_FD004.txt"),
     sep=r"\s+",
     header=None,
     names=cols
 )
 
 truth_df = pd.read_csv(
-    os.path.join(script_dir, "../Dataset/RUL_FD001.txt"),
+    os.path.join(script_dir, "../Dataset/RUL_FD004.txt"),
     sep=r"\s+",
     header=None,
     names=["RUL"]
@@ -172,7 +172,7 @@ model = LSTM(
     input_dim=len(features),
     hidden_dim=32,
     num_layers=2,
-    dropout=0.2
+    dropout=0.3
 )
 
 loss_fn = nn.MSELoss()
@@ -182,7 +182,7 @@ optimizer = torch.optim.Adam(
     lr=0.001
 )
 
-epochs = 20
+epochs = 30
 
 for epoch in range(epochs):
 
